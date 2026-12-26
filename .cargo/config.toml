@@ -1,0 +1,8 @@
+[build]
+# El directorio target se puede cambiar si la unidad del repositorio
+# tiene restricciones de montaje (p. ej. OS error 448 en Windows).
+# Ejemplo: target-dir = "C:/Users/<usuario>/AppData/Local/Temp/traderapp/target"
+
+[network]
+# Timeouts para descarga de crates en entornos con proxy corporativo
+# timeout = 300
