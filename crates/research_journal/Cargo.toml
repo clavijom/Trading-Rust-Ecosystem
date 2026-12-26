@@ -1,0 +1,20 @@
+[package]
+name = "research_journal"
+version = "1.0.0"
+edition = "2021"
+description = "Módulo Diario de Investigación - ingesta 3 niveles + JSON + vistas Slint."
+
+[[bin]]
+name = "research_journal"
+path = "src/main.rs"
+
+[dependencies]
+slint = "1.6"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.11", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+shared_contracts = { path = "../shared_contracts" }
+dotenvy = "0.15"
+tracing = "0.1"
+tracing-subscriber = "0.3"

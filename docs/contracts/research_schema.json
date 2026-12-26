@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Research Schema",
+  "version": "1.0.0",
+  "description": "Esquema JSON de Investigación para el módulo Diario de Investigación (research_journal). Aislado por defecto del Diario de Trades.",
+  "type": "object",
+  "required": ["tipo_trabajo", "variante", "rol_archivo", "series"],
+  "properties": {
+    "tipo_trabajo": {
+      "type": "string",
+      "description": "Tipo de trabajo de investigación (ej. Research)",
+      "example": "Research"
+    },
+    "variante": {
+      "type": "string",
+      "description": "Variante del trabajo (ej. Quant, Macroeconomico)",
+      "example": "Quant"
+    },
+    "rol_archivo": {
+      "type": "string",
+      "description": "Rol del archivo: Datos (fuente) vs Datos a comparar",
+      "enum": ["Datos", "Datos a comparar"],
+      "example": "Datos"
+    },
+    "series": {
+      "type": "array",
+      "description": "Series temporales exportadas",
+      "items": {
+        "type": "object",
+        "required": ["nombre", "modo", "puntos"],
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "description": "Nombre de la serie"
+          },
+          "modo": {
+            "type": "string",
+            "description": "Modo temporal: rango (constante hasta cambio) o unico (puntual por fecha)",
+            "enum": ["rango", "unico"],
+            "example": "rango"
+          },
+          "puntos": {
+            "type": "array",
+            "description": "Puntos de la serie",
+            "items": {
+              "type": "object",
+              "required": ["fecha", "valor"],
+              "properties": {
+                "fecha": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Fecha del punto"
+                },
+                "valor": {
+                  "type": "number",
+                  "description": "Valor de la serie"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "metadatos_extra": {
+      "type": "object",
+      "description": "Metadatos adicionales opcionales del archivo fuente"
+    }
+  }
+}

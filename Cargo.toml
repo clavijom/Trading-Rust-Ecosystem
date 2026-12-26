@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/shared_contracts",
+    "crates/api",
+    "crates/copier",
+    "crates/trade_journal",
+    "crates/research_journal",
+]

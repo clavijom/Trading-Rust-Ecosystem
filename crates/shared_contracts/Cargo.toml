@@ -1,0 +1,10 @@
+[package]
+name = "shared_contracts"
+version = "1.0.0"
+edition = "2021"
+description = "ABI binaria y DTOs HTTP compartidos del ecosistema TraderApp."
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>TraderApp.Nt8</RootNamespace>
+    <AssemblyName>TraderApp.Nt8.Core</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="ProtocolCore.cs" />
+    <Compile Include="NinjaTraderAdapter.cs" />
+  </ItemGroup>
+
+</Project>

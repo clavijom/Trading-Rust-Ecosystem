@@ -1,0 +1,9 @@
+/target/
+/ref-copier/
+.env
+*.db
+processed_ids.*
+logs/
+.DS_Store
+Thumbs.db
+*.log
