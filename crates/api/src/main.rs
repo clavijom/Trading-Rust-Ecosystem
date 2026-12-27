@@ -15,7 +15,19 @@ async fn main() {
     dotenvy::dotenv().ok();
     tracing_subscriber::fmt::init();
 
-    let (client, db) = db::init_db().await.expect("Failed to initialize database");
+    tracing::info!("Iniciando TraderApp API v1.0.0...");
+    tracing::info!("Intentando conectar con la base de datos MongoDB...");
+
+    let (client, db) = match db::init_db().await {
+        Ok(res) => {
+            tracing::info!("Base de datos inicializada correctamente.");
+            res
+        }
+        Err(e) => {
+            tracing::error!(error = ?e, "FATAL: Error al inicializar la base de datos MongoDB. Abortando.");
+            std::process::exit(1);
+        }
+    };
     let app_state = routes::AppState { client, db };
 
     let copier_routes = Router::new()
