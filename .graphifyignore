@@ -1,0 +1,17 @@
+# Carga duplicada y artefactos locales (no indexar)
+Trading-Rust-Ecosystem/
+ref-copier/
+target/
+.cargo/
+.agents/
+.opencode/
+graphify-out/
+.git/
+
+# Secretos, estado y artefactos
+.env
+*.db
+processed_ids.*
+logs/
+*.log
+skills-lock.json

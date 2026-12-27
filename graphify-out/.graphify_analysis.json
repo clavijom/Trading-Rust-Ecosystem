@@ -1,0 +1,351 @@
+{
+  "communities": {
+    "0": [
+      "crates_shared_contracts_src_lib",
+      "crates_shared_contracts_src_lib_crc32",
+      "crates_shared_contracts_src_lib_crc32_known_value",
+      "crates_shared_contracts_src_lib_crc32_table",
+      "crates_shared_contracts_src_lib_execution_event_size_is_69",
+      "crates_shared_contracts_src_lib_executiondto",
+      "crates_shared_contracts_src_lib_executionevent",
+      "crates_shared_contracts_src_lib_executionevent_size",
+      "crates_shared_contracts_src_lib_from_scaled",
+      "crates_shared_contracts_src_lib_header_size_is_22",
+      "crates_shared_contracts_src_lib_healthdto",
+      "crates_shared_contracts_src_lib_msgheader",
+      "crates_shared_contracts_src_lib_msgheader_magic",
+      "crates_shared_contracts_src_lib_msgheader_size",
+      "crates_shared_contracts_src_lib_offset_of_matches_packed",
+      "crates_shared_contracts_src_lib_order_ack_size_is_35",
+      "crates_shared_contracts_src_lib_order_cmd_size_is_76",
+      "crates_shared_contracts_src_lib_orderack",
+      "crates_shared_contracts_src_lib_orderack_size",
+      "crates_shared_contracts_src_lib_ordercmd",
+      "crates_shared_contracts_src_lib_ordercmd_size",
+      "crates_shared_contracts_src_lib_read_i64_le",
+      "crates_shared_contracts_src_lib_read_u32_le",
+      "crates_shared_contracts_src_lib_scale",
+      "crates_shared_contracts_src_lib_scale_roundtrip",
+      "crates_shared_contracts_src_lib_to_scaled",
+      "crates_shared_contracts_src_lib_tradedirection",
+      "crates_shared_contracts_src_lib_tradedirection_ambas",
+      "crates_shared_contracts_src_lib_tradedirection_buy",
+      "crates_shared_contracts_src_lib_tradedirection_sell",
+      "crates_shared_contracts_src_lib_tradedto",
+      "crates_shared_contracts_src_lib_write_i64_le",
+      "crates_shared_contracts_src_lib_write_u32_le",
+      "crates_shared_contracts_src_main",
+      "crates_shared_contracts_src_main_main",
+      "offset_of"
+    ],
+    "1": [
+      "body",
+      "crates_api_src_routes",
+      "crates_api_src_routes_appstate",
+      "crates_api_src_routes_executionrequest",
+      "crates_api_src_routes_executionrow",
+      "crates_api_src_routes_export_research",
+      "crates_api_src_routes_get_alerts",
+      "crates_api_src_routes_get_trade_detail",
+      "crates_api_src_routes_health",
+      "crates_api_src_routes_list_trades",
+      "crates_api_src_routes_post_execution",
+      "crates_api_src_routes_post_snapshot",
+      "crates_api_src_routes_rs_sqlitepool",
+      "crates_api_src_routes_rs_statuscode",
+      "crates_api_src_routes_snapshotrequest",
+      "crates_api_src_routes_test_export_consent_missing",
+      "crates_api_src_routes_test_health_handler",
+      "crates_api_src_routes_tradequery",
+      "crates_api_src_routes_traderow",
+      "deserialize",
+      "headermap",
+      "json",
+      "path",
+      "query",
+      "row",
+      "serialize",
+      "serviceext",
+      "state",
+      "super",
+      "value"
+    ],
+    "2": [
+      "docs_contracts_research_schema",
+      "docs_contracts_research_schema_description",
+      "docs_contracts_research_schema_metadatos_extra_description",
+      "docs_contracts_research_schema_metadatos_extra_type",
+      "docs_contracts_research_schema_properties",
+      "docs_contracts_research_schema_properties_metadatos_extra",
+      "docs_contracts_research_schema_properties_rol_archivo",
+      "docs_contracts_research_schema_properties_tipo_trabajo",
+      "docs_contracts_research_schema_properties_variante",
+      "docs_contracts_research_schema_required",
+      "docs_contracts_research_schema_rol_archivo_description",
+      "docs_contracts_research_schema_rol_archivo_enum",
+      "docs_contracts_research_schema_rol_archivo_example",
+      "docs_contracts_research_schema_rol_archivo_type",
+      "docs_contracts_research_schema_schema",
+      "docs_contracts_research_schema_tipo_trabajo_description",
+      "docs_contracts_research_schema_tipo_trabajo_example",
+      "docs_contracts_research_schema_tipo_trabajo_type",
+      "docs_contracts_research_schema_title",
+      "docs_contracts_research_schema_type",
+      "docs_contracts_research_schema_variante_description",
+      "docs_contracts_research_schema_variante_example",
+      "docs_contracts_research_schema_variante_type",
+      "docs_contracts_research_schema_version"
+    ],
+    "3": [
+      "bots_nt8_ninjatraderadapter",
+      "bots_nt8_ninjatraderadapter_traderapp_nt8_adapter_ninjatraderadapter",
+      "bots_nt8_ninjatraderadapter_traderapp_nt8_adapter_ninjatraderadapter_initialize",
+      "bots_nt8_ninjatraderadapter_traderapp_nt8_adapter_ninjatraderadapter_onexecution",
+      "bots_nt8_protocolcore",
+      "bots_nt8_protocolcore_traderapp_nt8_core_executionevent",
+      "bots_nt8_protocolcore_traderapp_nt8_core_msgheader",
+      "bots_nt8_protocolcore_traderapp_nt8_core_orderack",
+      "bots_nt8_protocolcore_traderapp_nt8_core_ordercmd",
+      "bots_nt8_protocolcore_traderapp_nt8_core_protocolcore",
+      "bots_nt8_protocolcore_traderapp_nt8_core_protocolcore_crc32",
+      "bots_nt8_protocolcore_traderapp_nt8_core_protocolcore_persistidempotency",
+      "bots_nt8_protocolcore_traderapp_nt8_core_protocolcore_readint64le",
+      "bots_nt8_protocolcore_traderapp_nt8_core_protocolcore_writeint64le",
+      "csharp_namespace:b4b1e241d76d2881",
+      "csharp_namespace:be9299dffa0fb7de",
+      "system",
+      "system_io",
+      "system_runtime_interopservices",
+      "system_security_cryptography"
+    ],
+    "4": [
+      "docs_contracts_research_schema_items_properties",
+      "docs_contracts_research_schema_items_required",
+      "docs_contracts_research_schema_items_type",
+      "docs_contracts_research_schema_modo_description",
+      "docs_contracts_research_schema_modo_enum",
+      "docs_contracts_research_schema_modo_example",
+      "docs_contracts_research_schema_modo_type",
+      "docs_contracts_research_schema_nombre_description",
+      "docs_contracts_research_schema_nombre_type",
+      "docs_contracts_research_schema_properties_modo",
+      "docs_contracts_research_schema_properties_nombre",
+      "docs_contracts_research_schema_properties_puntos",
+      "docs_contracts_research_schema_properties_series",
+      "docs_contracts_research_schema_puntos_description",
+      "docs_contracts_research_schema_puntos_items",
+      "docs_contracts_research_schema_puntos_type",
+      "docs_contracts_research_schema_series_description",
+      "docs_contracts_research_schema_series_items",
+      "docs_contracts_research_schema_series_type"
+    ],
+    "5": [
+      "crates_copier_src_main",
+      "crates_copier_src_main_main",
+      "crates_copier_src_ui",
+      "crates_copier_src_ui_appwindow",
+      "crates_copier_src_ui_appwindow_new",
+      "crates_research_journal_src_main",
+      "crates_research_journal_src_main_main",
+      "crates_research_journal_src_ui",
+      "crates_research_journal_src_ui_appwindow",
+      "crates_research_journal_src_ui_appwindow_new",
+      "crates_trade_journal_src_main",
+      "crates_trade_journal_src_main_main",
+      "crates_trade_journal_src_ui",
+      "crates_trade_journal_src_ui_appwindow",
+      "crates_trade_journal_src_ui_appwindow_new",
+      "tracing_subscriber"
+    ],
+    "6": [
+      "crates_api_src_db",
+      "crates_api_src_db_init_db",
+      "crates_api_src_db_rs_sqlitepool",
+      "crates_api_src_main",
+      "crates_api_src_main_main",
+      "env",
+      "get",
+      "middleware",
+      "post",
+      "router",
+      "socketaddr"
+    ],
+    "7": [
+      "crates_api_src_auth",
+      "crates_api_src_auth_rs_statuscode",
+      "crates_api_src_auth_verify_token",
+      "next",
+      "request",
+      "response"
+    ],
+    "8": [
+      "crates_shared_contracts_src_lib_tradestate",
+      "crates_shared_contracts_src_lib_tradestate_closed",
+      "crates_shared_contracts_src_lib_tradestate_open",
+      "crates_shared_contracts_src_lib_tradestate_partial",
+      "crates_shared_contracts_src_lib_tradestate_reversado"
+    ],
+    "9": [
+      "pkg_api",
+      "pkg_copier",
+      "pkg_research_journal",
+      "pkg_shared_contracts",
+      "pkg_trade_journal"
+    ],
+    "10": [
+      "bots_nt8_traderapp_nt8",
+      "framework_net8_0",
+      "sdk_microsoft_net_sdk"
+    ],
+    "11": [
+      "crates_copier_src_api_client"
+    ],
+    "12": [
+      "crates_copier_src_async_queue"
+    ],
+    "13": [
+      "crates_copier_src_pipe_client"
+    ],
+    "14": [
+      "crates_research_journal_src_export"
+    ],
+    "15": [
+      "crates_research_journal_src_ingestion"
+    ],
+    "16": [
+      "crates_trade_journal_src_api_client"
+    ]
+  },
+  "cohesion": {
+    "0": 0.06507936507936508,
+    "1": 0.1471264367816092,
+    "2": 0.08333333333333333,
+    "3": 0.12631578947368421,
+    "4": 0.12280701754385964,
+    "5": 0.125,
+    "6": 0.2,
+    "7": 0.6,
+    "8": 0.4,
+    "9": 0.4,
+    "10": 0.6666666666666666,
+    "11": 1.0,
+    "12": 1.0,
+    "13": 1.0,
+    "14": 1.0,
+    "15": 1.0,
+    "16": 1.0
+  },
+  "gods": [
+    {
+      "id": "crates_api_src_routes_appstate",
+      "label": "AppState",
+      "degree": 8
+    },
+    {
+      "id": "crates_api_src_routes_list_trades",
+      "label": "list_trades()",
+      "degree": 8
+    },
+    {
+      "id": "crates_api_src_routes_post_execution",
+      "label": "post_execution()",
+      "degree": 7
+    },
+    {
+      "id": "crates_api_src_routes_export_research",
+      "label": "export_research()",
+      "degree": 7
+    },
+    {
+      "id": "crates_api_src_routes_post_snapshot",
+      "label": "post_snapshot()",
+      "degree": 6
+    },
+    {
+      "id": "crates_api_src_routes_get_trade_detail",
+      "label": "get_trade_detail()",
+      "degree": 6
+    },
+    {
+      "id": "crates_shared_contracts_src_lib_msgheader",
+      "label": "MsgHeader",
+      "degree": 6
+    },
+    {
+      "id": "bots_nt8_protocolcore_traderapp_nt8_core_protocolcore",
+      "label": "ProtocolCore",
+      "degree": 5
+    },
+    {
+      "id": "crates_api_src_auth_verify_token",
+      "label": "verify_token()",
+      "degree": 5
+    },
+    {
+      "id": "crates_api_src_routes_get_alerts",
+      "label": "get_alerts()",
+      "degree": 5
+    }
+  ],
+  "surprises": [
+    {
+      "source": "api",
+      "target": "shared_contracts",
+      "source_files": [
+        "crates/api/Cargo.toml",
+        "crates/shared_contracts/Cargo.toml"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "depends_on",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "main()",
+      "target": "init_db()",
+      "source_files": [
+        "crates/api/src/main.rs",
+        "crates/api/src/db.rs"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "copier",
+      "target": "shared_contracts",
+      "source_files": [
+        "crates/copier/Cargo.toml",
+        "crates/shared_contracts/Cargo.toml"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "depends_on",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "research_journal",
+      "target": "shared_contracts",
+      "source_files": [
+        "crates/research_journal/Cargo.toml",
+        "crates/shared_contracts/Cargo.toml"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "depends_on",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "trade_journal",
+      "target": "shared_contracts",
+      "source_files": [
+        "crates/trade_journal/Cargo.toml",
+        "crates/shared_contracts/Cargo.toml"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "depends_on",
+      "why": "cross-file semantic connection"
+    }
+  ],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}
