@@ -5,5 +5,5 @@ members = [
     "crates/api",
     "crates/copier",
     "crates/trade_journal",
-    "crates/research_journal",
+    "crates/research_journal", "crates/slint-ui",
 ]

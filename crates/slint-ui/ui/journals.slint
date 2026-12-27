@@ -1,0 +1,94 @@
+export component JournalsView inherits Rectangle {
+  in property <string> active_tab: "trade";
+  in property <string> pnl_summary: "+$1,250.00";
+  in property <string> win_rate: "68.4%";
+  callback switch-tab(string);
+
+  background: #181a20;
+
+  VerticalLayout {
+    padding: 20px;
+    spacing: 16px;
+
+    HorizontalLayout {
+      spacing: 12px;
+      Rectangle {
+        width: 130px; height: 36px;
+        background: active_tab == "trade" ? #2b313a : #22252a;
+        border-radius: 6px;
+        TouchArea { clicked => { root.switch-tab("trade"); } }
+        Text {
+          text: "Trade Journal";
+          color: active_tab == "trade" ? #f0b90b : #ffffff;
+          font-size: 13px;
+          font-weight: 700;
+          horizontal-alignment: center;
+          vertical-alignment: center;
+          width: parent.width;
+          height: parent.height;
+        }
+      }
+      Rectangle {
+        width: 140px; height: 36px;
+        background: active_tab == "research" ? #2b313a : #22252a;
+        border-radius: 6px;
+        TouchArea { clicked => { root.switch-tab("research"); } }
+        Text {
+          text: "Research Journal";
+          color: active_tab == "research" ? #f0b90b : #ffffff;
+          font-size: 13px;
+          font-weight: 700;
+          horizontal-alignment: center;
+          vertical-alignment: center;
+          width: parent.width;
+          height: parent.height;
+        }
+      }
+    }
+
+    Rectangle { height: 1px; background: #2b313a; }
+
+    HorizontalLayout {
+      spacing: 16px;
+      Rectangle {
+        width: 200px; height: 80px;
+        background: #22252a;
+        border-radius: 8px;
+        VerticalLayout {
+          padding: 12px;
+          spacing: 6px;
+          Text { text: "Total PnL"; color: #848e9c; font-size: 12px; }
+          Text { text: root.pnl_summary; color: #0ecb81; font-size: 18px; font-weight: 700; font-family: "Courier New"; }
+        }
+      }
+      Rectangle {
+        width: 200px; height: 80px;
+        background: #22252a;
+        border-radius: 8px;
+        VerticalLayout {
+          padding: 12px;
+          spacing: 6px;
+          Text { text: "Win Rate"; color: #848e9c; font-size: 12px; }
+          Text { text: root.win_rate; color: #ffffff; font-size: 18px; font-weight: 700; font-family: "Courier New"; }
+        }
+      }
+    }
+
+    Text {
+      text: active_tab == "trade" ? "Recent Trades Dashboard" : "Research Hypotheses and Ingestion";
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    Rectangle {
+      background: #22252a;
+      border-radius: 8px;
+      vertical-stretch: 1;
+      VerticalLayout {
+        padding: 16px;
+        Text { text: "No records found or connected to live data stream."; color: #848e9c; font-size: 13px; }
+      }
+    }
+  }
+}

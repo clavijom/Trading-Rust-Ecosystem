@@ -1,0 +1,41 @@
+import { CopierView } from "copier.slint";
+import { JournalsView } from "journals.slint";
+
+export { CopierView, JournalsView }
+
+export component AppWindow inherits Window {
+  in property <string> app-title: "TraderApp v1.0.0";
+  in property <bool> connected: false;
+  
+  width: 800px;
+  height: 600px;
+  title: root.app-title;
+
+  Rectangle {
+    background: #181a20;
+    
+    VerticalLayout {
+      Rectangle {
+        height: 50px;
+        background: #121318;
+        HorizontalLayout {
+          padding-left: 16px;
+          padding-right: 16px;
+          spacing: 12px;
+          Text { 
+            text: root.app-title; 
+            color: #f0b90b; 
+            font-size: 16px; 
+            font-weight: 700; 
+            vertical-alignment: center;
+          }
+          Rectangle { horizontal-stretch: 1; }
+        }
+      }
+      
+      CopierView {
+        vertical-stretch: 1;
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+export component CopierView inherits Rectangle {
+  in property <string> terminal: "MT5";
+  in property <bool> connected: false;
+  in property <string> nssm_status: "Stopped";
+  callback select-terminal(string);
+  callback toggle-connection();
+
+  background: #181a20;
+  
+  VerticalLayout {
+    padding: 20px;
+    spacing: 16px;
+
+    Text {
+      text: "Terminal Selection (NSSM)";
+      color: #f0b90b;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    HorizontalLayout {
+      spacing: 12px;
+      Rectangle {
+        width: 120px; height: 40px;
+        background: terminal == "MT5" ? #2b313a : #22252a;
+        border-radius: 6px;
+        border-width: terminal == "MT5" ? 2px : 0px;
+        border-color: #f0b90b;
+        TouchArea {
+          clicked => { root.select-terminal("MT5"); }
+        }
+        Text {
+          text: "MetaTrader 5";
+          color: #ffffff;
+          font-size: 14px;
+          horizontal-alignment: center;
+          vertical-alignment: center;
+          width: parent.width;
+          height: parent.height;
+        }
+      }
+      Rectangle {
+        width: 120px; height: 40px;
+        background: terminal == "NT8" ? #2b313a : #22252a;
+        border-radius: 6px;
+        border-width: terminal == "NT8" ? 2px : 0px;
+        border-color: #f0b90b;
+        TouchArea {
+          clicked => { root.select-terminal("NT8"); }
+        }
+        Text {
+          text: "NinjaTrader 8";
+          color: #ffffff;
+          font-size: 14px;
+          horizontal-alignment: center;
+          vertical-alignment: center;
+          width: parent.width;
+          height: parent.height;
+        }
+      }
+    }
+
+    Rectangle {
+      height: 1px;
+      background: #2b313a;
+    }
+
+    HorizontalLayout {
+      spacing: 16px;
+      alignment: start;
+      Text { text: "Connection State:"; color: #848e9c; font-size: 14px; vertical-alignment: center; }
+      Rectangle {
+        width: 100px; height: 32px;
+        background: connected ? #0ecb8122 : #f6465d22;
+        border-radius: 4px;
+        Text {
+          text: connected ? "CONNECTED" : "DISCONNECTED";
+          color: connected ? #0ecb81 : #f6465d;
+          font-size: 12px;
+          font-weight: 700;
+          horizontal-alignment: center;
+          vertical-alignment: center;
+          width: parent.width;
+          height: parent.height;
+        }
+      }
+    }
+
+    HorizontalLayout {
+      spacing: 16px;
+      alignment: start;
+      Text { text: "NSSM Service:"; color: #848e9c; font-size: 14px; vertical-alignment: center; }
+      Text { text: root.nssm_status; color: #ffffff; font-size: 14px; vertical-alignment: center; font-family: "Courier New"; }
+    }
+
+    Rectangle {
+      height: 40px;
+      width: 180px;
+      background: #f0b90b;
+      border-radius: 6px;
+      TouchArea {
+        clicked => { root.toggle-connection(); }
+      }
+      Text {
+        text: connected ? "Disconnect" : "Connect and Deploy";
+        color: #181a20;
+        font-size: 14px;
+        font-weight: 700;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        width: parent.width;
+        height: parent.height;
+      }
+    }
+
+    Rectangle { vertical-stretch: 1; }
+  }
+}
