@@ -1,47 +1,37 @@
-use sqlx::SqlitePool;
-use std::env;
+use mongodb::{Client, Database, IndexModel};
+use mongodb::options::ClientOptions;
+use bson::doc;
 
-pub async fn init_db() -> Result<SqlitePool, sqlx::Error> {
-    let database_url = env::var("DATABASE_URL").unwrap_or_else(|_| "sqlite://traderapp.db?mode=rwc".to_string());
-    let pool = SqlitePool::connect(&database_url).await?;
+pub async fn init_db() -> Result<(Client, Database), mongodb::error::Error> {
+    let mongo_uri = std::env::var("MONGODB_URI")
+        .unwrap_or_else(|_| "mongodb://127.0.0.1:27017/?replicaSet=rs0".to_string());
+    let mongo_db = std::env::var("MONGODB_DB")
+        .unwrap_or_else(|_| "traderapp".to_string());
 
-    sqlx::query(
-        r#"
-        CREATE TABLE IF NOT EXISTS processed_ids (
-            idempotency_id TEXT PRIMARY KEY,
-            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-        );
+    let client_options = ClientOptions::parse(&mongo_uri).await?;
+    let client = Client::with_options(client_options)?;
+    let db = client.database(&mongo_db);
 
-        CREATE TABLE IF NOT EXISTS trades (
-            trade_id TEXT PRIMARY KEY,
-            account_id TEXT NOT NULL,
-            symbol TEXT NOT NULL,
-            direction TEXT NOT NULL,
-            state TEXT NOT NULL,
-            net_volume_scaled BIGINT NOT NULL,
-            total_commission_scaled BIGINT NOT NULL,
-            net_pnl_scaled BIGINT NOT NULL,
-            opened_at DATETIME NOT NULL,
-            closed_at DATETIME
-        );
+    // Best-effort index creation
+    let trades_coll = db.collection::<bson::Document>("trades");
+    let _ = trades_coll.create_index(
+        IndexModel::builder().keys(doc! { "account_id": 1 }).build(),
+        None,
+    ).await;
+    let _ = trades_coll.create_index(
+        IndexModel::builder().keys(doc! { "state": 1 }).build(),
+        None,
+    ).await;
+    let _ = trades_coll.create_index(
+        IndexModel::builder().keys(doc! { "opened_at": -1 }).build(),
+        None,
+    ).await;
 
-        CREATE TABLE IF NOT EXISTS executions (
-            idempotency_id TEXT PRIMARY KEY,
-            trade_id TEXT NOT NULL,
-            terminal_id TEXT NOT NULL,
-            side TEXT NOT NULL,
-            action INTEGER NOT NULL,
-            fill_volume_scaled BIGINT NOT NULL,
-            fill_price_scaled BIGINT NOT NULL,
-            commission_scaled BIGINT NOT NULL,
-            is_manual_close BOOLEAN NOT NULL,
-            executed_at DATETIME NOT NULL,
-            FOREIGN KEY (trade_id) REFERENCES trades(trade_id)
-        );
-        "#
-    )
-    .execute(&pool)
-    .await?;
+    let executions_coll = db.collection::<bson::Document>("executions");
+    let _ = executions_coll.create_index(
+        IndexModel::builder().keys(doc! { "trade_id": 1 }).build(),
+        None,
+    ).await;
 
-    Ok(pool)
+    Ok((client, db))
 }

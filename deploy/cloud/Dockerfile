@@ -5,7 +5,7 @@ FROM rust:1.75-slim AS builder
 
 WORKDIR /app
 
-# Instalar dependencias de sistema necesarias para compilar
+# Instalar dependencias de sistema necesarias para compilar (incluyendo pkg-config y libssl para mongodb)
 RUN apt-get update && apt-get install -y \
     pkg-config \
     libssl-dev \
@@ -42,9 +42,6 @@ RUN apt-get update && apt-get install -y \
 WORKDIR /app
 
 COPY --from=builder /app/target/release/api /app/api
-
-# Directorio de datos (base de datos SQLite)
-VOLUME ["/app/data"]
 
 # Puerto de la API
 EXPOSE 8080
