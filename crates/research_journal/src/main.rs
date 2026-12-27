@@ -2,10 +2,7 @@ mod ingestion;
 mod export;
 mod ui;
 
-use slint;
 use tracing_subscriber;
-
-slint::include_modules!();
 
 fn main() {
     tracing_subscriber::fmt::init();

@@ -1,0 +1,1 @@
+// Stub pipe client

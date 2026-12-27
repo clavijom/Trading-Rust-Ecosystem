@@ -99,7 +99,7 @@ pub struct MsgHeader {
 
 impl MsgHeader {
     pub const MAGIC: u16 = 0xCAFE;
-    pub const SIZE: usize = 20;
+    pub const SIZE: usize = 22;
 }
 
 /// Orden de ejecución (72 bytes).
@@ -118,10 +118,10 @@ pub struct OrderCmd {
 }
 
 impl OrderCmd {
-    pub const SIZE: usize = 72;
+    pub const SIZE: usize = 76;
 }
 
-/// Acuse de orden (24 bytes).
+/// Acuse de orden (35 bytes).
 #[repr(C, packed)]
 #[derive(Clone, Copy, Debug)]
 pub struct OrderAck {
@@ -132,10 +132,10 @@ pub struct OrderAck {
 }
 
 impl OrderAck {
-    pub const SIZE: usize = 24;
+    pub const SIZE: usize = 35;
 }
 
-/// Evento de ejecución (64 bytes).
+/// Evento de ejecución (69 bytes).
 #[repr(C, packed)]
 #[derive(Clone, Copy, Debug)]
 pub struct ExecutionEvent {
@@ -152,7 +152,7 @@ pub struct ExecutionEvent {
 }
 
 impl ExecutionEvent {
-    pub const SIZE: usize = 64;
+    pub const SIZE: usize = 69;
 }
 
 /// Estados del trade (pertenecen exclusivamente a TradeState, no a Action).
@@ -215,27 +215,27 @@ mod tests {
     use super::*;
 
     #[test]
-    fn header_size_is_20() {
+    fn header_size_is_22() {
         assert_eq!(std::mem::size_of::<MsgHeader>(), MsgHeader::SIZE);
-        assert_eq!(std::mem::size_of::<MsgHeader>(), 20);
+        assert_eq!(std::mem::size_of::<MsgHeader>(), 22);
     }
 
     #[test]
-    fn order_cmd_size_is_72() {
+    fn order_cmd_size_is_76() {
         assert_eq!(std::mem::size_of::<OrderCmd>(), OrderCmd::SIZE);
-        assert_eq!(std::mem::size_of::<OrderCmd>(), 72);
+        assert_eq!(std::mem::size_of::<OrderCmd>(), 76);
     }
 
     #[test]
-    fn order_ack_size_is_24() {
+    fn order_ack_size_is_35() {
         assert_eq!(std::mem::size_of::<OrderAck>(), OrderAck::SIZE);
-        assert_eq!(std::mem::size_of::<OrderAck>(), 24);
+        assert_eq!(std::mem::size_of::<OrderAck>(), 35);
     }
 
     #[test]
-    fn execution_event_size_is_64() {
+    fn execution_event_size_is_69() {
         assert_eq!(std::mem::size_of::<ExecutionEvent>(), ExecutionEvent::SIZE);
-        assert_eq!(std::mem::size_of::<ExecutionEvent>(), 64);
+        assert_eq!(std::mem::size_of::<ExecutionEvent>(), 69);
     }
 
     #[test]
