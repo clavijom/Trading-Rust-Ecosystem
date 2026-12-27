@@ -23,7 +23,7 @@ impl PipeManager {
         loop {
             let server = match tokio::net::windows::named_pipe::ServerOptions::new()
                 .first_pipe_instance(false)
-                .max_instances(255)
+                .max_instances(254)
                 .create(&full_path)
             {
                 Ok(s) => s,
